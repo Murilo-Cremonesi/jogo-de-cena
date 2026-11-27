@@ -1,5 +1,5 @@
 <?php
-$titulo = "Jogo de cena";
+$titulo = "Jogo de Cena";
 $botoes = [
     [
         "texto" => "COMECE POR AQUI !",
@@ -13,10 +13,7 @@ $botoes = [
         "texto" => "TRILHA DO CONHECIMENTO",
         "link" => "pages/trilha.php"
     ],
-    [
-        "texto" => "O QUE TEM NO CURSO ?",
-        "link" => "pages/curso.php"
-    ]
+
 ];
 ?>
 <!DOCTYPE html>
@@ -31,10 +28,10 @@ $botoes = [
 
   <header class="topo">
       <div class="titulo-container">
+          
+          <h4>CURSO DE CINEMA</h4>
+
           <h1><?= $titulo ?></h1>
-          
-          <h3>curso de cinema</h3>
-          
         </div>
   </header>
 
