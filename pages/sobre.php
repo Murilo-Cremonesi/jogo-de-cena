@@ -31,13 +31,13 @@ $titulo = "Saiba mais";
         <p>Segundo parágrafo do texto.</p>
 
         <div class="botoes">
-          <a href="curso.php" class="botao">O QUE TEM NO CURSO ?</a>
+          <a href="trilha.php" class="botao">O QUE TEM NO CURSO ?</a>
           <a href="../Index.php" class="botao">VOLTAR PARA O INÍCIO</a>
         </div>
       </div>
 
       <div class="imagem">
-        <img src="../img/kubrick.png" alt="Diretor ao lado da câmera">
+        <img src="../images/kubrick.png" alt="Diretor ao lado da câmera">
       </div>
 
     </section>

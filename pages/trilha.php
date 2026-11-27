@@ -6,13 +6,13 @@ $etapas = [
     [
         "titulo" => "Introdução ao Roteiro",
         "texto"  => "Descrição curta da etapa.",
-        "link"   => "../aularoteiro.php",
+        "link"   => "aularoteiro.php",
         "botao"  => "VER AULA"
     ],
     [
         "titulo" => "Introdução à Fotografia",
         "texto"  => "Descrição curta da etapa.",
-        "link"   => "../aulafoto.php",
+        "link"   => "aulafoto.php",
         "botao"  => "VER AULA"
     ],
     [

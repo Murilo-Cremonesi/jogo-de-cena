@@ -4,15 +4,13 @@ $titulo = "Comece por aqui!";
 $caminhos = [
     [
         "titulo" => "Comece pela Fotografia",
-        "imagem" => "../img/foto.png",
-        "link"   => "../quiz_fotografia.php",
-        "alt"    => "Câmera de cinema antiga"
+        "imagem" => "../images/foto.png",
+        "link"   => "quiz_fotografia.php",
     ],
     [
         "titulo" => "Comece pelo Roteiro",
-        "imagem" => "../img/roteiro.png",
-        "link"   => "../quiz_roteiro.php",
-        "alt"    => "Mão escrevendo um roteiro"
+        "imagem" => "../images/roteiro.png",
+        "link"   => "quiz_roteiro.php",
     ]
 ];
 ?>
@@ -33,7 +31,7 @@ $caminhos = [
   </header>
 
   <div class="banner">
-    <img src="../img/makeoff.png" alt="Equipe gravando uma cena com claquete">
+    <img src="../images/makeoff.png" >
   </div>
 
   <main class="aulas">

@@ -64,7 +64,7 @@ $botoes = [
             
             <div class="imagem">
 
-                <img src="img/ingmar.png"
+                <img src="images/ingmar.png"
                      alt="Diretor trabalhando em uma produção cinematográfica">
 
             </div>
