@@ -1,3 +1,9 @@
+/* ==========================================================
+   JOGO DE CENA — style.css
+   1) Base   2) Topo (hero)   3) Apresentação + botões
+   4) Página "O que tem no curso" (faixa vermelha + cards)
+   5) Celular
+   ========================================================== */
 
 /* ---------- 1) BASE ---------- */
 * {
@@ -8,9 +14,20 @@
 
 body {
     background-color: #fffcf7;
+<<<<<<< HEAD
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
+=======
+    /* TROQUE aqui pela fonte do modelo quando descobrirem qual é */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+
+/* ---------- 2) TOPO (foto + caixa creme) ---------- */
+/* No modelo a caixa creme passa 60px para BAIXO da foto,
+   e a linha vermelha fica exatamente no fim da foto. */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .topo {
     position: relative;
     z-index: 1;                 /* deixa a caixa por cima da próxima seção */
@@ -32,7 +49,11 @@ body {
     width: 94%;
     min-height: 325px;
 
+<<<<<<< HEAD
     margin-bottom: -60px;       
+=======
+    margin-bottom: -60px;       /* faz a caixa vazar para baixo da foto */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
     padding: 40px 30px 60px;
 
     background-color: #fffcf7;
@@ -43,6 +64,10 @@ body {
     justify-content: center;
 }
 
+<<<<<<< HEAD
+=======
+/* linha vermelha no fim da foto */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .titulo-container::after {
     content: "";
     position: absolute;
@@ -52,6 +77,10 @@ body {
     border-top: 1px solid #ce0026;
 }
 
+<<<<<<< HEAD
+=======
+/* "curso de cinema" aparece ACIMA do título, como no modelo */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .titulo-container h3 {
     order: -1;
     color: #ce0026;
@@ -97,13 +126,21 @@ body {
 }
 
 .texto h2 {
+<<<<<<< HEAD
     padding-left: 30px;        
+=======
+    padding-left: 30px;         /* o título é um pouco mais recuado que os botões */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
     color: #ce0026;
     font-size: clamp(38px, 5.3vw, 72px);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.05em;
+<<<<<<< HEAD
     text-transform: lowercase;   
+=======
+    text-transform: lowercase;   /* o modelo usa tudo minúsculo */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
     max-width: 480px;
 }
 
@@ -144,8 +181,15 @@ body {
 }
 
 
+<<<<<<< HEAD
 /* ---------- "O QUE TEM NO CURSO" ----------*/
 
+=======
+/* ---------- 4) PÁGINA "O QUE TEM NO CURSO" ----------
+   Classes para a página das aulas:
+   .faixa-vermelha (h1, hr, p) → .banner (img) → .aulas (h2 + .grade-aulas)
+   dentro da grade: <a class="card-aula"><span>título</span><img></a>   */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .faixa-vermelha {
     background-color: #ce0026;
     color: #fffcf7;
@@ -162,7 +206,11 @@ body {
 .faixa-vermelha hr {
     border: 0;
     border-top: 1px solid #fffcf7;
+<<<<<<< HEAD
     width: 100vw;                 
+=======
+    width: 100vw;                 /* a linha vai de ponta a ponta, como no modelo */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
     margin: 35px 0 40px calc(50% - 50vw);
 }
 
@@ -190,12 +238,20 @@ body {
     margin-bottom: 60px;
 }
 
+<<<<<<< HEAD
+=======
+/* 4 colunas no computador, cai sozinho para 2 e 1 */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .grade-aulas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 34px;
 }
 
+<<<<<<< HEAD
+=======
+/* o card inteiro é link: clicar na foto ou no título abre a aula */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .card-aula {
     display: flex;
     flex-direction: column;
@@ -208,8 +264,14 @@ body {
 }
 
 .card-aula span {
+<<<<<<< HEAD
     min-height: 2.5em;        
 }
+=======
+    min-height: 2.5em;          /* alinha as fotos mesmo com título de 2 linhas */
+}
+
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .card-aula img {
     width: 100%;
     aspect-ratio: 1 / 1.13;
@@ -229,10 +291,24 @@ body {
     outline-offset: 5px;
 }
 
+<<<<<<< HEAD
+=======
+
+/* ---------- 4.1) EXTRAS DAS PÁGINAS NOVAS ----------
+   (comecar.php, sobre.php, trilha.php — o resto reaproveita
+   o que já existe: .faixa-vermelha, .banner, .aulas, .card-aula,
+   .apresentacao, .botao) */
+
+/* grade com poucos cards (ex.: comecar.php): mantém o tamanho dos cards da página de aulas */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .grade-aulas.poucos {
     grid-template-columns: repeat(auto-fit, minmax(160px, 300px));
 }
 
+<<<<<<< HEAD
+=======
+/* botão "voltar" no fim da página */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .voltar {
     display: inline-block;
     margin-top: 60px;
@@ -240,6 +316,10 @@ body {
     padding-right: 40px;
 }
 
+<<<<<<< HEAD
+=======
+/* página "saiba mais": mesma grade da home, só que mais baixa */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 .apresentacao.compacta .texto {
     min-height: auto;
     gap: 30px;
@@ -302,7 +382,11 @@ body {
 }
 
 
+<<<<<<< HEAD
 /* ---------- RESPONSIVO---------- */
+=======
+/* ---------- 5) CELULAR ---------- */
+>>>>>>> 4580fd67bcc27cefc0b51022d8cecfacf72399f9
 @media (max-width: 768px) {
 
     .topo {
