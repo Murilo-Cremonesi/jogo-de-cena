@@ -1,41 +1,39 @@
 <?php
-$titulo = "Trilha do conhecimento";
+$titulo    = "Trilha do conhecimento";
+$subtitulo = "Siga as etapas na ordem: primeiro a aula e, quando houver, o quiz em seguida.";
 
 // Cada etapa da trilha. Para criar outra, copie um bloco.
 $etapas = [
     [
-        "titulo" => "Introdução ao Roteiro",
-        "texto"  => "Descrição curta da etapa.",
+        "titulo" => "Aula: Introdução ao Roteiro",
+        "texto"  => "Estrutura em três atos, personagens e diálogos: como uma história vira texto.",
         "link"   => "aularoteiro.php",
         "botao"  => "VER AULA"
     ],
     [
-        "titulo" => "Introdução à Fotografia",
-        "texto"  => "Descrição curta da etapa.",
+        "titulo" => "Quiz de Roteiro",
+        "texto"  => "Dez perguntas para testar o que você aprendeu sobre roteiro.",
+        "link"   => "../quiz_roteiro.php",
+        "botao"  => "RESPONDER QUIZ"
+    ],
+    [
+        "titulo" => "Aula: Introdução à Fotografia",
+        "texto"  => "Luz, enquadramento, planos, ângulos e lentes: como o cinema constrói suas imagens.",
         "link"   => "aulafoto.php",
         "botao"  => "VER AULA"
     ],
     [
-        "titulo" => "Fundamentos da Direção",
-        "texto"  => "Descrição curta da etapa.",
-        "link"   => "auladir.php",
-        "botao"  => "VER AULA"
+        "titulo" => "Quiz de Fotografia",
+        "texto"  => "Dez perguntas para testar o que você aprendeu sobre fotografia.",
+        "link"   => "../quiz_fotografia.php",
+        "botao"  => "RESPONDER QUIZ"
     ],
     [
-        "titulo" => "Quiz Roteiro",
-        "texto"  => "Descrição curta da etapa.",
-        "link"   => "quiz_roteiro.php",
-        "botao"  => "RESPONDER QUIZ"
-    ],
-
-        [
-        "titulo" => "Quiz Fotografia",
-        "texto"  => "Descrição curta da etapa.",
-        "link"   => "quiz_fotografia.php",
-        "botao"  => "RESPONDER QUIZ"
+        "titulo" => "Aula: Fundamentos da Direção",
+        "texto"  => "O olhar do diretor, a decupagem e a linguagem do set de filmagem.",
+        "link"   => "auladir.php",
+        "botao"  => "VER AULA"
     ]
-
-
 ];
 ?>
 <!DOCTYPE html>
@@ -43,15 +41,15 @@ $etapas = [
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $titulo ?></title>
+  <title><?= htmlspecialchars($titulo) ?></title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <header class="faixa-vermelha">
-    <h1><?= $titulo ?></h1>
+    <h1><?= htmlspecialchars($titulo) ?></h1>
     <hr>
-    <p>textinho legal aqui</p>
+    <p><?= htmlspecialchars($subtitulo) ?></p>
   </header>
 
   <main class="aulas">
@@ -75,6 +73,8 @@ $etapas = [
 
       <?php endforeach; ?>
     </ol>
+
+    <a href="../Index.php" class="botao voltar">VOLTAR PARA O INÍCIO</a>
   </main>
 
 </body>

@@ -52,7 +52,8 @@ body {
     border-top: 1px solid #ce0026;
 }
 
-.titulo-container h3 {
+.titulo-container h3,
+.titulo-container h4 {
     order: -1;
     color: #ce0026;
     font-size: 20px;
@@ -302,6 +303,93 @@ body {
 }
 
 
+/* ---------- FOTOS SEMPRE EM PRETO E BRANCO ---------- */
+.banner img,
+.imagem img,
+.card-aula img {
+    filter: grayscale(1);
+}
+
+.card-aula:hover img,
+.card-aula:focus-visible img {
+    filter: grayscale(1);
+}
+
+
+/* ---------- PÁGINAS DE AULA (várias seções) ---------- */
+
+/* seções seguidas ficam juntas, sem o espaço enorme entre elas */
+.apresentacao.compacta + .apresentacao.compacta {
+    margin-top: 0;
+}
+
+/* seções pares: foto à esquerda, texto à direita */
+.apresentacao.invertida {
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.apresentacao.invertida .texto {
+    order: 2;
+}
+
+.apresentacao.invertida .imagem {
+    order: 1;
+}
+
+/* lista "para fixar" */
+.texto ul {
+    list-style: none;
+    padding-left: 30px;
+    max-width: 520px;
+    color: #ce0026;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.texto li {
+    padding: 12px 0;
+    border-top: 1px solid #ce0026;
+}
+
+.texto li:last-child {
+    border-bottom: 1px solid #ce0026;
+}
+
+/* botão claro (ação secundária) */
+.botao-claro {
+    background-color: transparent;
+    color: #ce0026;
+    border: 1px solid #ce0026;
+}
+
+.botao-claro:hover {
+    background-color: #ce0026;
+    color: #fffcf7;
+}
+
+button.botao {
+    border: 0;
+    cursor: pointer;
+}
+
+button.botao.botao-claro {
+    border: 1px solid #ce0026;
+}
+
+
+/* ---------- LINHA DE BOTÕES (ex.: "comece por aqui") ---------- */
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.acoes .botao {
+    min-width: 220px;
+}
+
+
 /* ---------- RESPONSIVO---------- */
 @media (max-width: 768px) {
 
@@ -325,7 +413,8 @@ body {
         margin-bottom: 12px;
     }
 
-    .apresentacao {
+    .apresentacao,
+    .apresentacao.invertida {
         grid-template-columns: 1fr;
         margin-top: 70px;
         gap: 35px;
@@ -386,4 +475,196 @@ body {
     .etapa .botao {
         grid-column: 1 / -1;
     }
+
+    /* aulas no celular */
+    .apresentacao.invertida .texto,
+    .apresentacao.invertida .imagem {
+        order: 0;
+    }
+
+    .apresentacao.compacta + .apresentacao.compacta {
+        margin-top: 0;
+    }
+
+    .apresentacao.compacta {
+        margin-bottom: 55px;
+    }
+
+    .texto ul {
+        padding-left: 0;
+    }
+
+    .acoes .botao {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* ---------- QUIZZES: FOTOGRAFIA E ROTEIRO ---------- */
+.pagina-quiz {
+    min-height: 100vh;
+    background: #fffcf7;
+    color: #171717;
+    padding: 42px 20px 70px;
+}
+
+.quiz-container {
+    width: min(100%, 900px);
+    margin: 0 auto;
+}
+
+.quiz-voltar {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #ce0026;
+    font-family: "Space Mono", "Courier New", monospace;
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.quiz-voltar:hover { text-decoration: underline; }
+
+.quiz-card {
+    background: #fff;
+    border: 1px solid #e8deda;
+    border-top: 7px solid #ce0026;
+    padding: clamp(24px, 5vw, 58px);
+    box-shadow: 0 16px 45px rgba(45, 20, 20, .07);
+}
+.quiz-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.quiz-etiqueta, .quiz-contador, .quiz-nivel {
+    color: #ce0026;
+    font-family: "Space Mono", "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.quiz-contador { color: #666; }
+.quiz-progresso {
+    height: 7px;
+    margin-bottom: 34px;
+    overflow: hidden;
+    background: #f0e8e5;
+}
+.quiz-progresso span {
+    display: block;
+    height: 100%;
+    background: #ce0026;
+    transition: width .25s ease;
+}
+.quiz-nivel { margin-bottom: 14px; }
+.quiz-card h1 {
+    max-width: 760px;
+    margin: 0 0 30px;
+    color: #ce0026;
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.05;
+}
+.quiz-form { margin-top: 28px; }
+.quiz-opcoes {
+    display: grid;
+    gap: 12px;
+    border: 0;
+    margin: 0 0 30px;
+    padding: 0;
+}
+.quiz-opcoes legend {
+    margin-bottom: 14px;
+    color: #555;
+    font-size: 14px;
+}
+.quiz-opcao {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px 19px;
+    border: 1px solid #e5d8d5;
+    background: #fffcf7;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+    line-height: 1.45;
+}
+.quiz-opcao:hover {
+    border-color: #ce0026;
+    background: #fff6f4;
+    transform: translateX(3px);
+}
+.quiz-opcao input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #ce0026;
+}
+.quiz-opcao span { color: #242424; font-size: 15px; }
+.quiz-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 27px;
+    border: 1px solid #ce0026;
+    border-radius: 40px;
+    background: #ce0026;
+    color: #fffcf7;
+    cursor: pointer;
+    font-family: "Space Mono", "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: .2s;
+}
+.quiz-botao:hover { background: #171717; border-color: #171717; }
+.quiz-botao-secundario { background: transparent; color: #ce0026; }
+.quiz-botao-secundario:hover { color: #fff; }
+.quiz-resultado, .quiz-estado { text-align: center; }
+.quiz-resultado h1, .quiz-estado h1 { margin: 18px auto 22px; }
+.quiz-resultado > p, .quiz-estado > p { color: #555; line-height: 1.6; }
+.quiz-pontuacao {
+    margin: 8px 0 12px;
+    color: #ce0026 !important;
+    font-size: clamp(58px, 12vw, 100px);
+    font-weight: 700;
+    letter-spacing: -.07em;
+    line-height: 1;
+}
+.quiz-pontuacao span { color: #aaa; font-size: .55em; }
+.quiz-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+.quiz-aviso {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border-left: 4px solid #ce0026;
+    background: #fff3f0;
+    color: #7c1728;
+    line-height: 1.5;
+}
+.quiz-estado p { max-width: 620px; margin: 0 auto 26px; }
+.quiz-estado code { color: #ce0026; }
+
+@media (max-width: 600px) {
+    .pagina-quiz { padding: 24px 14px 45px; }
+    .quiz-card { padding: 25px 19px; }
+    .quiz-card h1 { font-size: 34px; }
+    .quiz-opcao { padding: 14px; }
+    .quiz-botao { width: 100%; }
+    .quiz-acoes { flex-direction: column; }
 }

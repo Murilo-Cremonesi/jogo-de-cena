@@ -1,16 +1,26 @@
 <?php
-$titulo = "Comece por aqui!";
+$titulo    = "Comece por aqui!";
+$subtitulo = "Escolha uma área para começar ou siga a trilha completa na ordem sugerida.";
 
+// Cada card leva direto para a página da aula. Para criar outro, copie um bloco.
 $caminhos = [
-    [
-        "titulo" => "Comece pela Fotografia",
-        "imagem" => "../images/foto.png",
-        "link"   => "quiz_fotografia.php",
-    ],
     [
         "titulo" => "Comece pelo Roteiro",
         "imagem" => "../images/roteiro.png",
-        "link"   => "quiz_roteiro.php",
+        "link"   => "aularoteiro.php",
+        "alt"    => "Mão escrevendo em uma folha de roteiro"
+    ],
+    [
+        "titulo" => "Comece pela Fotografia",
+        "imagem" => "../images/foto.png",
+        "link"   => "aulafoto.php",
+        "alt"    => "Câmera de cinema antiga, em preto e branco"
+    ],
+    [
+        "titulo" => "Comece pela Direção",
+        "imagem" => "../images/kubrick.png",
+        "link"   => "auladir.php",
+        "alt"    => "Diretor operando uma câmera de cinema ao ar livre, em preto e branco"
     ]
 ];
 ?>
@@ -19,19 +29,19 @@ $caminhos = [
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $titulo ?></title>
+  <title><?= htmlspecialchars($titulo) ?></title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <header class="faixa-vermelha">
-    <h1><?= $titulo ?></h1>
+    <h1><?= htmlspecialchars($titulo) ?></h1>
     <hr>
-    <p>textinho legal aqui</p>
+    <p><?= htmlspecialchars($subtitulo) ?></p>
   </header>
 
   <div class="banner">
-    <img src="../images/makeoff.png" >
+    <img src="../images/makeoff.png" alt="Equipe gravando uma cena com claquete, em preto e branco">
   </div>
 
   <main class="aulas">
@@ -49,7 +59,10 @@ $caminhos = [
       <?php endforeach; ?>
     </div>
 
-    <a href="../Index.php" class="botao voltar">VOLTAR PARA O INÍCIO</a>
+    <div class="acoes">
+      <a href="trilha.php" class="botao">VER A TRILHA COMPLETA</a>
+      <a href="../Index.php" class="botao botao-claro">VOLTAR PARA O INÍCIO</a>
+    </div>
   </main>
 
 </body>

@@ -11,7 +11,6 @@ try {
         $senha
     );
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "Conexão realizada com sucesso!";
 } catch (PDOException $erro) {
     die("Erro na conexão: " . $erro->getMessage());
 }
