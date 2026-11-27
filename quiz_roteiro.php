@@ -1,15 +1,23 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
 <?php
 session_start();
 require_once __DIR__ . "/config/conexao.php";
 
-// Começa uma nova tentativa e limpa os dados antigos da sessão.
+
 if (isset($_GET['novo'])) {
     unset($_SESSION['quiz_roteiro'], $_SESSION['respostas_roteiro'], $_SESSION['pergunta_atual_roteiro']);
     header("Location: quiz_roteiro.php");
     exit;
 }
 
-// Busca as perguntas quando ainda não existe uma tentativa válida na sessão.
+
 if (!isset($_SESSION['quiz_roteiro']) || !is_array($_SESSION['quiz_roteiro']) || count($_SESSION['quiz_roteiro']) === 0) {
     $sql = "SELECT idq, questao, `nível`
             FROM questoes
@@ -26,14 +34,14 @@ if (!isset($_SESSION['quiz_roteiro']) || !is_array($_SESSION['quiz_roteiro']) ||
 $questoes = $_SESSION['quiz_roteiro'];
 $total = count($questoes);
 
-// Se não houver questões, mostra uma mensagem amigável em vez de interromper com die().
+
 if ($total === 0) {
     $semQuestoes = true;
 } else {
     $semQuestoes = false;
 }
 
-// Processa a resposta enviada pelo formulário.
+
 if (!$semQuestoes && $_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_GET['finalizado'])) {
     $indiceAtual = (int) ($_SESSION['pergunta_atual_roteiro'] ?? 0);
     $resposta = filter_input(INPUT_POST, 'resposta', FILTER_VALIDATE_INT);
@@ -44,7 +52,7 @@ if (!$semQuestoes && $_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_GET['fina
         exit;
     }
 
-    // Confere se a alternativa realmente pertence à pergunta atual.
+ 
     if ($resposta !== false && $resposta !== null) {
         $validar = $pdo->prepare("SELECT COUNT(*) FROM alternativas WHERE ida = :ida AND idq = :idq");
         $validar->execute(['ida' => $resposta, 'idq' => $questoes[$indiceAtual]['idq']]);
@@ -53,7 +61,7 @@ if (!$semQuestoes && $_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_GET['fina
         }
     }
 
-    // Só avança se uma alternativa válida foi enviada.
+    
     if (!isset($_SESSION['respostas_roteiro'][$indiceAtual])) {
         $_SESSION['quiz_erro_roteiro'] = 'Selecione uma alternativa válida para continuar.';
         header("Location: quiz_roteiro.php");
@@ -88,7 +96,7 @@ if (!$semQuestoes && $finalizado) {
 
 $indice = (int) ($_SESSION['pergunta_atual_roteiro'] ?? 0);
 if (!$semQuestoes && !$finalizado) {
-    // Proteção para não tentar acessar uma pergunta fora do intervalo.
+ 
     if ($indice >= $total) {
         header("Location: quiz_roteiro.php?finalizado=1");
         exit;

@@ -1,32 +1,48 @@
--- ==========================================================
--- JOGO DE CENA — perguntas dos quizzes
--- Rode DEPOIS do schena.sql:  phpMyAdmin > banco "cinema" > Importar
--- Temas: roteiro e fotografia (14 perguntas cada;
--- cada tentativa sorteia 10). nível: 1 = fácil, 2 = médio, 3 = difícil
--- Este arquivo SÓ ADICIONA perguntas (ids 1001 em diante); não apaga nada.
--- Importe uma vez só. Se der erro "Duplicate entry", é porque já foi importado.
--- ==========================================================
+DROP DATABASE IF EXISTS cinema;
+
+CREATE DATABASE cinema
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
 
 USE cinema;
-SET NAMES utf8mb4;
 
 
--- ---------- ROTEIRO ----------
+CREATE TABLE video (
+    idv INT PRIMARY KEY AUTO_INCREMENT,
+    caminho_video VARCHAR(255),
+    tema VARCHAR(15)
+) ENGINE=InnoDB;
+
+CREATE TABLE questoes (
+    idq INT PRIMARY KEY AUTO_INCREMENT,
+    questao VARCHAR(1000),
+    tema VARCHAR(15),
+    `nível` INT
+) ENGINE=InnoDB;
+
+CREATE TABLE alternativas (
+    ida INT PRIMARY KEY AUTO_INCREMENT,
+    idq INT NOT NULL,
+    alternativa VARCHAR(500) NOT NULL,
+    correta BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (idq) REFERENCES questoes(idq)
+) ENGINE=InnoDB;
+
 INSERT INTO questoes (idq, questao, tema, `nível`) VALUES
 (1001, 'O que é um roteiro cinematográfico?', 'roteiro', 1),
 (1002, 'Em quantos atos a maioria dos filmes se organiza, segundo a estrutura clássica?', 'roteiro', 1),
 (1003, 'Por que o roteiro descreve apenas o que pode ser visto e ouvido?', 'roteiro', 1),
-(1004, 'O que significa "INT." no cabeçalho de uma cena de roteiro?', 'roteiro', 1),
+(1004, 'O que significa INT. no cabeçalho de uma cena de roteiro?', 'roteiro', 1),
 (1005, 'Em que tempo verbal um roteiro costuma ser escrito?', 'roteiro', 1),
 (1006, 'Qual é a principal função do primeiro ato?', 'roteiro', 2),
 (1007, 'O que costuma acontecer no segundo ato de um roteiro?', 'roteiro', 2),
 (1008, 'O que move um personagem dentro de uma história?', 'roteiro', 2),
 (1009, 'Qual conselho resume um bom diálogo de cinema?', 'roteiro', 2),
-(1010, 'Por que "Doze Homens e uma Sentença" (1957), de Sidney Lumet, é um exemplo famoso de roteiro?', 'roteiro', 2),
+(1010, 'Por que Doze Homens e uma Sentença (1957), de Sidney Lumet, é um exemplo famoso de roteiro?', 'roteiro', 2),
 (1011, 'Para quem o roteiro é escrito antes de chegar ao público?', 'roteiro', 2),
 (1012, 'O que é o clímax de uma história?', 'roteiro', 3),
 (1013, 'O que é uma reviravolta (plot twist)?', 'roteiro', 3),
-(1014, 'Qual alternativa descreve melhor o princípio "mostre, não conte"?', 'roteiro', 3);
+(1014, 'Qual alternativa descreve melhor o princípio mostre, não conte?', 'roteiro', 3);
 
 INSERT INTO alternativas (idq, alternativa, correta) VALUES
 (1001, 'Um documento que descreve as cenas, as ações e os diálogos de um filme antes de ele ser filmado', TRUE),
@@ -86,19 +102,18 @@ INSERT INTO alternativas (idq, alternativa, correta) VALUES
 (1014, 'Contar a história inteira na primeira cena', FALSE),
 (1014, 'Deixar que o narrador explique tudo o que acontece', FALSE);
 
--- ---------- FOTOGRAFIA ----------
 INSERT INTO questoes (idq, questao, tema, `nível`) VALUES
 (1015, 'Quem coordena a luz, a câmera e a imagem de um filme?', 'fotografia', 1),
-(1016, 'O que significa "enquadrar" uma cena?', 'fotografia', 1),
+(1016, 'O que significa enquadrar uma cena?', 'fotografia', 1),
 (1017, 'Qual plano mostra o ambiente por inteiro?', 'fotografia', 1),
 (1018, 'Qual plano é o mais indicado para mostrar a emoção no rosto de um personagem?', 'fotografia', 1),
 (1019, 'Luz dura e sombras fortes costumam criar qual clima?', 'fotografia', 1),
 (1020, 'Qual ângulo de câmera costuma engrandecer o personagem?', 'fotografia', 2),
 (1021, 'O que o ângulo plongée (câmera alta) tende a transmitir?', 'fotografia', 2),
 (1022, 'O que é a regra dos terços?', 'fotografia', 2),
-(1023, 'O que é o recurso do "quadro dentro do quadro"?', 'fotografia', 2),
+(1023, 'O que é o recurso do quadro dentro do quadro?', 'fotografia', 2),
 (1024, 'O que as lentes grande-angulares fazem com a imagem?', 'fotografia', 2),
-(1025, 'Em "Janela Indiscreta" (1954), de Alfred Hitchcock, o que a lente teleobjetiva do protagonista permite?', 'fotografia', 2),
+(1025, 'Em Janela Indiscreta (1954), de Alfred Hitchcock, o que a lente teleobjetiva do protagonista permite?', 'fotografia', 2),
 (1026, 'O que é profundidade de campo?', 'fotografia', 3),
 (1027, 'Para que serve o foco raso (pouca profundidade de campo)?', 'fotografia', 3),
 (1028, 'Qual filme ficou famoso pelo uso do foco profundo, com vários planos nítidos ao mesmo tempo?', 'fotografia', 3);

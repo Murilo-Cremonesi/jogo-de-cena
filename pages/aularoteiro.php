@@ -1,3 +1,11 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
 <?php
 $titulo    = "Introdução ao Roteiro Cinematográfico";
 $subtitulo = "Tudo começa na página: aprenda como uma história se transforma em filme.";
@@ -7,8 +15,7 @@ $banner = [
     "alt"    => "Cena clássica de Viagem à Lua (1902): a Lua com um rosto, atingida por uma cápsula espacial"
 ];
 
-// Cada item é uma seção da aula (texto + foto). Para criar outra, copie um bloco.
-// As seções pares ficam com a foto à esquerda automaticamente.
+
 $secoes = [
     [
         "titulo" => "o que é um roteiro?",
@@ -39,7 +46,7 @@ $secoes = [
     ]
 ];
 
-// Última seção: resumo, botões e foto
+
 $resumo = [
     "titulo" => "para fixar",
     "pontos" => [
@@ -52,8 +59,8 @@ $resumo = [
     "alt"    => "Plateia de cinema usando óculos 3D, em preto e branco"
 ];
 
-$quiz    = "../quiz_roteiro.php";   // null quando a aula não tem quiz
-$proxima = "aulafoto.php";   // null quando não há próxima aula
+$quiz    = "../quiz_roteiro.php";   
+$proxima = "aulafoto.php";   
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

@@ -1,3 +1,12 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
+
 <?php
 $titulo    = "Fundamentos da Direção Cinematográfica";
 $subtitulo = "O olhar do diretor: como uma ideia vira cena e como uma equipe vira filme.";
@@ -7,8 +16,7 @@ $banner = [
     "alt"    => "Cena de O Poderoso Chefão (1972), em preto e branco, com dois homens conversando em close"
 ];
 
-// Cada item é uma seção da aula (texto + foto). Para criar outra, copie um bloco.
-// As seções pares ficam com a foto à esquerda automaticamente.
+
 $secoes = [
     [
         "titulo" => "o que faz um diretor?",
@@ -39,7 +47,7 @@ $secoes = [
     ]
 ];
 
-// Última seção: resumo, botões e foto
+
 $resumo = [
     "titulo" => "para fixar",
     "pontos" => [
@@ -53,8 +61,8 @@ $resumo = [
     "alt"    => "Homem ao lado de uma câmera de cinema sobre um tripé, em um terreno aberto, em preto e branco"
 ];
 
-$quiz    = null;   // null quando a aula não tem quiz
-$proxima = null;   // null quando não há próxima aula
+$quiz    = null;   
+$proxima = null;  
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

@@ -1,3 +1,15 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP e HTML
+na identificação de erros de marcação.
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
+
+
+
 <?php
 $titulo = "Jogo de Cena";
 $botoes = [

@@ -1,3 +1,11 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
 <?php
 $titulo    = "Saiba mais";
 $subtitulo = "Conheça a proposta do curso e como aproveitar cada etapa.";

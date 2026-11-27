@@ -1,3 +1,11 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
 <?php
 $titulo    = "Introdução à Fotografia no Cinema";
 $subtitulo = "Luz, enquadramento, planos e lentes: como o cinema constrói suas imagens.";

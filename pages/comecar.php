@@ -1,8 +1,16 @@
+<!--
+DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL
+
+Ferramenta: ClaudeIA
+Etapa: Desenvolvimento
+Finalidade: Auxílio na organização da estrutura PHP
+Validação: Código analisado, ajustado e testado pelo aluno.
+-->
 <?php
 $titulo    = "Comece por aqui!";
 $subtitulo = "Escolha uma área para começar ou siga a trilha completa na ordem sugerida.";
 
-// Cada card leva direto para a página da aula. Para criar outro, copie um bloco.
+
 $caminhos = [
     [
         "titulo" => "Comece pelo Roteiro",
